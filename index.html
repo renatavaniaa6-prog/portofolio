@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renata Vania Yuniastita – Portfolio</title>
+<meta name="description" content="Portfolio of Renata Vania Yuniastita, Information Systems student at Universitas Negeri Surabaya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: soft, friendly, polished, like a product designer's glass UI
+   IDEA: frosted glass panels floating over a lavender haze
+   PICTURE: portrait in a glass frame with floating stat cards
+   COLOUR and TYPE: lavender ground, violet to blue accent, Plus Jakarta Sans
+   LAYOUT: pill nav, hero, about, what I do, skills, work, journey, awards, contact */
+
+/* ---------- Colours (light and dark) ---------- */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#F3F6FF,#0F1224);
+  --page:light-dark(linear-gradient(165deg,#D6E4FF 0%,#E4DDFF 42%,#F7F5FF 72%,#FFFFFF 100%),linear-gradient(165deg,#101B3D 0%,#1D1640 50%,#0F1224 100%));
+  --ink:light-dark(#16141F,#F1EFFA);
+  --muted:light-dark(#5E5A70,#B6B1C9);
+  --glass:light-dark(rgba(255,255,255,.55),rgba(40,36,58,.55));
+  --glass-strong:light-dark(rgba(255,255,255,.78),rgba(48,44,68,.8));
+  --line:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12));
+  --shadow:light-dark(0 12px 40px rgba(60,80,200,.12),0 12px 40px rgba(0,0,0,.35));
+  --violet:#6D5BF6;
+  --blue:#2F6BF0;
+  --violet-soft:light-dark(#E6EAFF,#262A55);
+  --grad:linear-gradient(90deg,#2F6BF0,#6D5BF6 55%,#A78BFA);
+  --grad-soft:linear-gradient(135deg,light-dark(rgba(214,228,255,.75),rgba(30,45,100,.55)),light-dark(rgba(228,221,255,.65),rgba(50,35,100,.5)) 50%,light-dark(rgba(255,255,255,.8),rgba(20,20,40,.5)));
+  --btn:light-dark(#14121C,#F1EFFA);
+  --btn-ink:light-dark(#FFFFFF,#14121C);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.15;font-weight:700;text-wrap:balance}
+h3{font-size:18px;font-weight:700;line-height:1.3}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* Lavender haze behind everything */
+.haze{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.haze i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55}
+.haze i:nth-child(1){width:520px;height:520px;background:#93B4FF;top:-120px;right:-80px}
+.haze i:nth-child(2){width:460px;height:460px;background:#C4B5FD;top:38%;left:-160px}
+.haze i:nth-child(3){width:420px;height:420px;background:#FFFFFF;bottom:-120px;right:10%}
+
+/* Glass panel */
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+.panel{padding:clamp(24px,4vw,44px);margin-top:20px}
+.label{font-size:13px;font-weight:700;color:var(--violet);margin-bottom:6px}
+.muted{color:var(--muted)}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;font:600 15px 'Plus Jakarta Sans',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--glass-strong);color:var(--ink);transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(104,84,180,.18)}
+.btn.dark{background:var(--grad);color:#fff;border-color:transparent;background-size:200% 100%;transition:transform .15s ease,box-shadow .15s ease,background-position .4s ease}
+.btn.dark:hover{background-position:100% 0;box-shadow:0 10px 26px rgba(79,91,240,.35)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.btn svg{width:16px;height:16px}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:12px;z-index:10;margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 14px;border-radius:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800}
+.brand b{display:block;font-size:15px;line-height:1.2}
+.brand small{font-size:12px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:2px}
+.links a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;color:var(--muted)}
+.links a:hover,.links a.on{background:var(--glass-strong);color:var(--ink)}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--grad-soft);display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding:clamp(28px,5vw,56px)}
+.hero-text{flex:999 1 440px;display:flex;flex-direction:column;gap:16px}
+.hero h1{font-size:clamp(38px,6vw,60px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.hero .role{font-size:clamp(22px,3vw,32px);font-weight:700;line-height:1.2;min-height:1.2em}
+.caret{display:inline-block;width:2px;height:.9em;background:var(--violet);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{max-width:470px;color:var(--muted);font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.trust{margin-top:12px;font-size:13px;color:var(--muted)}
+.trust b{display:block;font-size:15px;color:var(--ink);font-weight:600;opacity:.75}
+
+.portrait{flex:1 1 320px;max-width:420px;position:relative;margin:20px auto}
+.frame{padding:12px;border-radius:40px 40px 40px 120px}
+.frame img{width:100%;aspect-ratio:39/45;object-fit:cover;border-radius:30px 30px 30px 110px}
+.float{position:absolute;padding:12px 16px;border-radius:18px;animation:bob 7s ease-in-out infinite}
+.float .big{font-size:30px;font-weight:800;line-height:1}
+.float small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.f1{top:-14px;right:-12px}
+.f2{bottom:22px;right:-22px;animation-delay:-2.5s;width:170px}
+.f2 svg{display:block;width:100%;height:34px;margin-top:6px}
+.spark{position:absolute;left:-26px;top:46%;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;animation:bob 6s ease-in-out infinite}
+.spark svg{width:26px;height:26px;color:var(--violet)}
+@keyframes bob{50%{transform:translateY(-5px)}}
+
+/* ---------- About ---------- */
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px;padding:18px;border-radius:20px}
+.stat{text-align:center}
+.stat .ic{width:34px;height:34px;margin:0 auto 6px;border-radius:10px;background:var(--violet-soft);display:grid;place-items:center;color:var(--violet)}
+.stat .ic svg{width:18px;height:18px}
+.stat b{display:block;font-size:22px}
+.stat small{font-size:12px;color:var(--muted)}
+
+/* ---------- Cards ---------- */
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:24px}
+.card{padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .2s ease}
+.card:hover{transform:translateY(-4px)}
+.icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.icon svg{width:22px;height:22px}
+.card p{font-size:14px;color:var(--muted)}
+
+/* Skills */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{display:flex;flex-direction:column;align-items:center;gap:6px;width:112px;padding:14px 8px;border-radius:18px;font:600 13px 'Plus Jakarta Sans',sans-serif;color:var(--ink);cursor:pointer;background:var(--glass-strong);border:1px solid var(--line);transition:transform .15s ease}
+.chip:hover{transform:translateY(-3px)}
+.chip[aria-pressed=true]{border-color:var(--violet);box-shadow:0 0 0 2px var(--violet)}
+.chip .icon{width:38px;height:38px;border-radius:12px}
+.chip .icon svg{width:18px;height:18px}
+.note{margin-top:16px;padding:16px 20px;border-radius:18px;display:flex;gap:12px;align-items:flex-start}
+.note b{display:block}
+
+/* Projects */
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:24px}
+.shot{position:relative;overflow:hidden;aspect-ratio:16/10;border-radius:18px;margin:10px 10px 0;display:grid;place-items:center;text-align:center;padding:18px;font-size:14px;font-weight:600;color:var(--muted);background:linear-gradient(135deg,light-dark(#D6E4FF,#1E2A55),light-dark(#E4DDFF,#2A2058) 55%,light-dark(#FFFFFF,#151530))}
+.shot img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.work .info{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px}
+.arrow{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--glass-strong);border:1px solid var(--line);text-decoration:none}
+.arrow svg{width:16px;height:16px}
+
+/* Journey */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:999px}
+.tabs button{min-height:38px;padding:0 16px;border-radius:999px;border:0;background:none;font:600 14px 'Plus Jakarta Sans',sans-serif;color:var(--muted);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--grad);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:22px}
+.step{padding:20px;display:flex;flex-direction:column;gap:6px;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.step .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--violet-soft);color:var(--violet)}
+.step .org{font-size:14px;font-weight:600;color:var(--muted)}
+.step p{font-size:14px;color:var(--muted)}
+
+/* Awards */
+.award{padding:20px;display:flex;gap:14px;align-items:flex-start}
+.medal{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px}
+.info-list{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.info-list a,.info-list span{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:15px}
+.info-list i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--glass-strong);border:1px solid var(--line)}
+.info-list svg{width:18px;height:18px}
+form{padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-radius:22px}
+form .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+input,select,textarea{font:16px 'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(--glass-strong);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+#sent{display:none;padding:14px 16px;border-radius:14px;background:var(--violet-soft);font-size:14px}
+#sent.show{display:block}
+footer{margin:28px 0 36px;padding:16px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+
+/* ---------- Calm animations ---------- */
+/* Animated background: flowing blue-purple-white light + rising glass bubbles */
+.haze{background:var(--page)}
+.haze i{opacity:.75;filter:blur(70px);animation:flow 24s ease-in-out infinite}
+.haze i:nth-child(1){animation-duration:26s}
+.haze i:nth-child(2){animation-duration:30s;animation-delay:-8s}
+.haze i:nth-child(3){animation-duration:22s;animation-delay:-15s}
+.haze i:nth-child(4){width:380px;height:380px;background:#A5B4FC;top:20%;left:45%;animation-duration:34s;animation-delay:-20s}
+@keyframes flow{
+  0%,100%{transform:translate(0,0) scale(1)}
+  25%{transform:translate(12vw,8vh) scale(1.15)}
+  50%{transform:translate(-6vw,16vh) scale(.9)}
+  75%{transform:translate(-12vw,-6vh) scale(1.1)}}
+.haze b{position:absolute;bottom:-80px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.15) 60%);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 0 12px rgba(109,91,246,.18);animation:bubble linear infinite;opacity:0}
+@keyframes bubble{
+  0%{transform:translate(0,0);opacity:0}
+  10%{opacity:.7}
+  50%{transform:translate(30px,-55vh)}
+  90%{opacity:.5}
+  100%{transform:translate(-20px,-115vh);opacity:0}}
+/* Hero fades up once on load */
+.enter>*{opacity:0;animation:up .7s ease forwards}
+.enter>*:nth-child(2){animation-delay:.08s}.enter>*:nth-child(3){animation-delay:.16s}
+.enter>*:nth-child(4){animation-delay:.24s}.enter>*:nth-child(5){animation-delay:.32s}.enter>*:nth-child(6){animation-delay:.4s}
+.portrait{animation:fade .9s .2s ease both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+/* Cards in a section appear one after another */
+.reveal .grid4>*,.reveal .work>*{opacity:0}
+.reveal.in .grid4>*,.reveal.in .work>*{animation:up .6s ease forwards;animation-delay:calc(var(--i,0) * 70ms)}
+
+/* ---------- Interactive extras ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:50}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+#totop{position:fixed;right:20px;bottom:20px;z-index:20;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;background:var(--grad);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(79,91,240,.35);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;transform:translateY(10px)}
+#totop.show{opacity:1;pointer-events:auto;transform:none}
+#totop svg{width:20px;height:20px}
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:20px;background:rgba(20,24,60,.35);backdrop-filter:blur(6px)}
+.modal.open{display:grid}
+.modal .box{max-width:520px;width:100%;padding:28px;border-radius:24px;background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow);animation:rise .25s ease}
+.modal .x{float:right;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--glass);cursor:pointer;color:var(--ink);font-size:20px;line-height:1}
+.work article{cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+.work article:hover{transform:translateY(-4px)}
+@media(max-width:600px){
+  .links{display:none}
+  .f2{right:0}.f1{right:0}.spark{left:0}
+  form{grid-template-columns:1fr}
+  .chip{width:calc(33.3% - 7px)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.enter>*,.reveal,.reveal .grid4>*,.reveal .work>*,.portrait{opacity:1!important;transform:none!important}.haze b{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="haze" aria-hidden="true"><i></i><i></i><i></i><i></i><b style="left:6%;width:18px;height:18px;animation-duration:26s;animation-delay:0s"></b><b style="left:16%;width:10px;height:10px;animation-duration:32s;animation-delay:-6s"></b><b style="left:28%;width:26px;height:26px;animation-duration:38s;animation-delay:-14s"></b><b style="left:41%;width:12px;height:12px;animation-duration:29s;animation-delay:-3s"></b><b style="left:55%;width:22px;height:22px;animation-duration:35s;animation-delay:-20s"></b><b style="left:67%;width:14px;height:14px;animation-duration:27s;animation-delay:-9s"></b><b style="left:78%;width:30px;height:30px;animation-duration:40s;animation-delay:-25s"></b><b style="left:88%;width:16px;height:16px;animation-duration:31s;animation-delay:-12s"></b><b style="left:95%;width:10px;height:10px;animation-duration:36s;animation-delay:-30s"></b></div>
+<div id="progress" aria-hidden="true"></div>
+
+<div class="wrap">
+
+<!-- ===== NAV ===== -->
+<nav class="nav glass">
+  <a href="#top" class="brand"><span class="logo">R</span><span><b>Renata Vania Yuniastita</b><small>Information Systems, UNESA</small></span></a>
+  <div class="links">
+    <a href="#top" class="on">Home</a><a href="#about">About</a><a href="#services">What I do</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="btn">Let's talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<!-- Ganti foto: simpan foto barumu sebagai photo.jpg di folder yang sama -->
+<header id="top" class="glass hero" style="margin-top:20px">
+  <div class="hero-text enter">
+    <div class="label">Hello, I'm</div>
+    <h1>Renata Vania Yuniastita</h1>
+    <div class="role"><span class="grad" id="typed">UI/UX &amp; Web Enthusiast</span><span class="caret" aria-hidden="true"></span></div>
+    <p class="lead">Information Systems student at Universitas Negeri Surabaya. I design interfaces, build websites, analyze data, and teach math.</p>
+    <div class="row">
+      <a href="#work" class="btn dark">View my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <!-- Taruh file CV kamu dengan nama cv.pdf di folder yang sama -->
+      <a href="cv.pdf" class="btn">Download CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg></a>
+    </div>
+    <div class="trust">Trained and worked with<div class="row" style="gap:22px;margin-top:6px"><b>Celerates</b><b>PT Tata Cipta Teknologi</b><b>UNESA</b></div></div>
+  </div>
+  <div class="portrait">
+   <div class="frame glass" style="transform: translateY(-30px) ; object-position: center 20%; transform: scale(1.1);"><img src="ren.png" alt="Portrait of Renata Vania Yuniastita"></div>
+    <div class="float glass f1"><div class="big">3.89</div><small>GPA out of 4.00</small></div>
+    <div class="float glass f2"><small>National medals</small><b>Physics + Math</b>
+      <svg viewBox="0 0 150 34" fill="none" aria-hidden="true"><path d="M2 30 C30 28 40 20 60 22 S95 8 115 12 S140 4 148 3" stroke="#6D5BF6" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+    <div class="spark glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg></div>
+  </div>
+</header>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="glass panel about reveal">
+  <div>
+    <div class="label">About me</div>
+    <h2>Curious about people,<br>data, and good design</h2>
+    <div class="stats glass">
+      <div class="stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-5 9 5-9 5-9-5zM7 11v5c3 2 7 2 10 0v-5"/></svg></div><b class="count" data-to="3.89" data-dec="2">3.89</b><small>GPA</small></div>
+      <div class="stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><b class="count" data-to="2">2</b><small>Certificates</small></div>
+      <div class="stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 7 21l5-2.5 5 2.5-2-7.5"/></svg></div><b class="count" data-to="2">2</b><small>National medals</small></div>
+    </div>
+  </div>
+  <div>
+    <p class="muted" style="font-size:16px">I'm in my 7th semester of Information Systems at UNESA. I completed two independent study programs at Celerates, in web development and UI/UX design, and in data analysis and business intelligence. During my internship at PT Tata Cipta Teknologi I worked on smart city governance documents. Before university I won national medals in physics and mathematics, which is also where my love for teaching started.</p>
+    <a href="#journey" class="btn" style="margin-top:20px">More about me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</section>
+
+<!-- ===== WHAT I DO ===== -->
+<section id="services" class="glass panel reveal">
+  <div class="label">What I do</div>
+  <h2>Things I can help with</h2>
+  <div class="grid4">
+    <article class="glass card"><span class="icon" style="background:#2F6BF0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 9-4 3 4 3m8-6 4 3-4 3M14 5l-4 14"/></svg></span><h3>Web development</h3><p>Building responsive websites, from layout to working pages.</p></article>
+    <article class="glass card"><span class="icon" style="background:#6D5BF6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h4"/></svg></span><h3>UI/UX design</h3><p>Designing interfaces from user research to prototype.</p></article>
+    <article class="glass card"><span class="icon" style="background:#4F8DF7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></span><h3>Data analysis and BI</h3><p>Cleaning and visualizing data to support decisions.</p></article>
+    <article class="glass card"><span class="icon" style="background:#8B7CF8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21h16M6 21V10m4 11V10m4 11V10m4 11V10M3 10l9-6 9 6"/></svg></span><h3>Governance analysis</h3><p>Reviewing public governance processes and writing recommendations.</p></article>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills" class="glass panel reveal">
+  <div class="label">Skills and tools</div>
+  <h2>What I work with</h2>
+  <div class="chips" id="chips"></div>
+  <div class="note glass" aria-live="polite"><span class="icon" id="note-ic" style="width:38px;height:38px;flex:none"></span><div><b id="note-title"></b><span class="muted" id="note-text" style="font-size:14px"></span></div></div>
+</section>
+
+<!-- ===== WORK ===== -->
+<!-- Tambah screenshot: ganti teks di dalam .shot dengan <img src="nama-file.jpg" alt="..."> -->
+<section id="work" class="glass panel reveal">
+  <div class="label">Featured projects</div>
+  <h2>Selected work</h2>
+  <div class="work">
+    <article class="glass" data-p="0" tabindex="0"><div class="shot">[Screenshot of your website or app design]</div><div class="info"><div><h3>[Project name]</h3><small class="muted">Web development, UI/UX</small></div><a href="#" class="arrow" aria-label="Open project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article>
+    <article class="glass" data-p="1" tabindex="0"><div class="shot">[Screenshot of your dashboard]</div><div class="info"><div><h3>[Dashboard name]</h3><small class="muted">Data analysis, BI</small></div><a href="#" class="arrow" aria-label="Open project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article>
+    <article class="glass" data-p="2" tabindex="0"><div class="shot">[Cover or diagram from the document]</div><div class="info"><div><h3>Smart city governance study</h3><small class="muted">Internship, PT Tata Cipta Teknologi</small></div></div></article>
+  </div>
+</section>
+
+<!-- ===== JOURNEY ===== -->
+<section id="journey" class="glass panel reveal">
+  <div class="head">
+    <div><div class="label">My journey</div><h2>Experience and training</h2></div>
+    <div class="tabs glass" id="tabs" role="group" aria-label="Filter experience"></div>
+  </div>
+  <div class="steps" id="steps"></div>
+</section>
+
+<!-- ===== AWARDS ===== -->
+<section id="awards" class="glass panel reveal">
+  <div class="label">Awards</div>
+  <h2>Recognition</h2>
+  <div class="grid4">
+    <div class="glass award"><span class="medal" style="background:#E8B931">1st</span><div><h3>Gold Medal, Physics</h3><small class="muted">PUSKANAS National Science Competition, 2024</small></div></div>
+    <div class="glass award"><span class="medal" style="background:#9CA3AF">2nd</span><div><h3>Silver Medal, Mathematics</h3><small class="muted">PUSKANAS National Science Competition, 2024</small></div></div>
+    <div class="glass award"><span class="medal" style="background:#8B5CF6">1st</span><div><h3>1st Place, OSK</h3><small class="muted">Regency Science Olympiad, PUSPRESNAS, 2023</small></div></div>
+    <div class="glass award"><span class="medal" style="background:#F6B26B">3rd</span><div><h3>3rd Place, Basketball</h3><small class="muted">Inter-High School Tournament, 2022</small></div></div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="glass panel contact reveal">
+  <div>
+    <div class="label">Let's connect</div>
+    <h2>Have a project, a role, or a study opportunity in mind?</h2>
+    <div class="info-list">
+      <a href="mailto:renatavaniayunias@gmail.com"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i>renatavaniayunias@gmail.com</a>
+      <a href="tel:+6285706957817"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i>+62 857 0695 7817</a>
+      <a href="https://www.linkedin.com/in/renata-vania-yuniastita/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></i>linkedin.com/in/renata-vania-yuniastita</a>
+      <span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i>Surabaya, Indonesia</span>
+    </div>
+  </div>
+  <form id="form" class="glass" novalidate>
+    <label>Your name<input id="f-name" name="name" required autocomplete="name"></label>
+    <label>Your email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+    <label class="full">Topic<select id="f-topic"><option>Collaboration</option><option>Internship or job</option><option>Scholarship or study</option><option>Tutoring</option><option>Other</option></select></label>
+    <label class="full">Your message<textarea id="f-msg" required></textarea></label>
+    <button type="submit" class="btn dark full" style="justify-content:center;border:0">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 20 4l-6 16-3-7-7-1z"/></svg></button>
+    <div id="sent" class="full" aria-live="polite"></div>
+  </form>
+</section>
+
+<button type="button" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title"><div class="box"><button type="button" class="x" id="m-close" aria-label="Close">×</button><div class="label" id="m-kicker"></div><h3 id="m-title" style="font-size:24px"></h3><p class="muted" id="m-text" style="margin-top:10px"></p></div></div>
+<footer class="glass"><span>© 2026 Renata Vania Yuniastita</span><span>Surabaya, Indonesia</span></footer>
+</div>
+
+<script>
+{
+/* =========================================================
+   DATA: ubah teks di sini untuk memperbarui isi web
+   ========================================================= */
+const EMAIL = 'renatavaniayunias@gmail.com';
+const ROLES = ['UI/UX & Web Enthusiast', 'Data Analyst in Training', 'Math Tutor', 'Information Systems Student'];
+
+const ICON = {
+  web:'<path d="m8 9-4 3 4 3m8-6 4 3-4 3M14 5l-4 14"/>',
+  ui:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h4"/>',
+  data:'<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>',
+  bi:'<circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/>',
+  gov:'<path d="M4 21h16M6 21V10m4 11V10m4 11V10m4 11V10M3 10l9-6 9 6"/>',
+  canva:'<circle cx="12" cy="12" r="8"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5"/>',
+  teach:'<path d="M3 9l9-5 9 5-9 5-9-5zM7 11v5c3 2 7 2 10 0v-5"/>',
+  lang:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
+};
+const svg = (k) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' + ICON[k] + '</svg>';
+
+const SKILLS = [
+  { id:'web',   label:'Web dev',      color:'#2F6BF0', title:'Web development',       note:'Built websites in the Celerates Web Development and UI/UX program, Sep to Dec 2025.' },
+  { id:'ui',    label:'UI/UX',        color:'#6D5BF6', title:'UI/UX design',          note:'Designed interfaces from user research to prototype at Celerates.' },
+  { id:'data',  label:'Data analysis',color:'#4F8DF7', title:'Data analysis',         note:'Cleaned, analyzed, and visualized data in the Celerates Data Analysis and BI program, Jan to May 2026.' },
+  { id:'bi',    label:'BI',           color:'#3B5BDB', title:'Business intelligence', note:'Turned analysis into dashboards and insights for business decisions.' },
+  { id:'gov',   label:'Governance',   color:'#8B7CF8', title:'Governance analysis',   note:'Analyzed smart city governance and wrote recommendations at PT Tata Cipta Teknologi.' },
+  { id:'canva', label:'Canva',        color:'#5B8DEF', title:'Canva',                 note:'Make posters, slides, and social media graphics.' },
+  { id:'teach', label:'Teaching',     color:'#A78BFA', title:'Teaching',              note:'Tutor mathematics for junior and senior high school students, and mentored new students at UNESA.' },
+  { id:'lang',  label:'Languages',    color:'#7048E8', title:'Languages',             note:'Indonesian (native), English (working proficiency).' }
+];
+
+const CATS = { work:'Work', lead:'Leadership', learn:'Training' };
+const JOURNEY = [
+  { cat:'work',  when:'Aug 2026 – Present', title:'Private Mathematics Tutor', org:'Self-employed, Tulungagung', text:'Teach junior and senior high school students one-on-one, with practice problems matched to each student.' },
+  { cat:'lead',  when:'Sep 2026',           title:'Head of Secretariat Division', org:'Pekan Raya Mahasiswa 2026, UNESA', text:'Led correspondence, documentation, and administration for a university-wide student fair.' },
+  { cat:'work',  when:'Jan – Jul 2026',     title:'Public Governance Analyst Intern', org:'PT Tata Cipta Teknologi', text:'Analyzed governance processes and prepared documents on smart city governance, institutional relations, and recommendations.' },
+  { cat:'learn', when:'Jan – May 2026',     title:'Data Analysis and Business Intelligence', org:'Celerates, independent study', text:'Certified. Data cleaning, analysis, and visualization for business decisions.' },
+  { cat:'learn', when:'Sep – Dec 2025',     title:'Web Development and UI/UX Design', org:'Celerates, independent study', text:'Certified. Building websites and designing interfaces, from research to prototype.' },
+  { cat:'lead',  when:'2024',               title:'Secretariat Division and Student Mentor', org:'UNESA orientation events', text:'Information Systems department orientation committee, and mentor for new Faculty of Engineering students (PKKMB).' },
+  { cat:'work',  when:'Jul 2022 – Present', title:'Founder and Seller', org:'Online store, K-pop merch and skincare', text:'Sell photocards and albums, and run share-in-jar skincare sales from order to customer chat.' },
+  { cat:'lead',  when:'2022 – 2023',        title:'Treasurer, Basketball Club', org:'SMAN 1 Ngunut', text:'Managed club finances. Basketball player since 2017.' }
+];
+
+const $ = (s) => document.querySelector(s);
+
+/* ---------- 1. Typing effect in the hero ---------- */
+const typed = $('#typed');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let r = 0, i = ROLES[0].length, deleting = true;
+function tick() {
+  const word = ROLES[r];
+  i += deleting ? -1 : 1;
+  typed.textContent = word.slice(0, i);
+  let wait = deleting ? 40 : 80;
+  if (!deleting && i === word.length) { deleting = true; wait = 1800; }
+  else if (deleting && i === 0) { deleting = false; r = (r + 1) % ROLES.length; wait = 300; }
+  setTimeout(tick, wait);
+}
+if (!still) setTimeout(tick, 2200);
+
+/* ---------- 2. Skills: click to see where it was used ---------- */
+let skill = 'web';
+function renderSkills() {
+  $('#chips').innerHTML = SKILLS.map((s) =>
+    '<button type="button" class="chip" data-id="' + s.id + '" aria-pressed="' + (s.id === skill) + '">' +
+    '<span class="icon" style="background:' + s.color + '">' + svg(s.id) + '</span>' + s.label + '</button>'
+  ).join('');
+  const s = SKILLS.find((x) => x.id === skill);
+  $('#note-ic').style.background = s.color;
+  $('#note-ic').innerHTML = svg(s.id);
+  $('#note-title').textContent = s.title;
+  $('#note-text').textContent = s.note;
+}
+$('#chips').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip');
+  if (b) { skill = b.dataset.id; renderSkills(); }
+});
+
+/* ---------- 3. Journey: filter tabs ---------- */
+let tab = 'all';
+function renderJourney() {
+  $('#tabs').innerHTML = ['all', 'work', 'lead', 'learn'].map((id) =>
+    '<button type="button" data-id="' + id + '" aria-pressed="' + (id === tab) + '">' + (id === 'all' ? 'All' : CATS[id]) + '</button>'
+  ).join('');
+  $('#steps').innerHTML = JOURNEY.filter((j) => tab === 'all' || j.cat === tab).map((j) =>
+    '<article class="glass step"><div class="top"><span class="pill">' + CATS[j.cat] + '</span><span>' + j.when + '</span></div>' +
+    '<h3>' + j.title + '</h3><div class="org">' + j.org + '</div><p>' + j.text + '</p></article>'
+  ).join('');
+}
+$('#tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (b) { tab = b.dataset.id; renderJourney(); }
+});
+
+/* ---------- 4. Nav: highlight the section on screen ---------- */
+const navLinks = [...document.querySelectorAll('.links a')];
+const spy = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    navLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+['top', 'about', 'services', 'work', 'journey', 'contact'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+
+/* ---------- 5. Contact form: opens an email draft ---------- */
+$('#form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = $('#f-name').value.trim(), from = $('#f-email').value.trim(), msg = $('#f-msg').value.trim();
+  const out = $('#sent');
+  out.classList.add('show');
+  if (!name || !from || !msg) { out.textContent = 'Please fill in your name, email, and message.'; return; }
+  const subject = encodeURIComponent($('#f-topic').value + ' – from ' + name);
+  const body = encodeURIComponent(msg + '\n\n' + name + '\n' + from);
+  out.textContent = 'Your email app should open with the message ready. If it does not, write to ' + EMAIL + '.';
+  location.href = 'mailto:' + EMAIL + '?subject=' + subject + '&body=' + body;
+});
+
+renderSkills();
+renderJourney();
+
+/* ---------- 6. Scroll progress bar + back-to-top ---------- */
+const bar = $('#progress'), top = $('#totop');
+function onScroll() {
+  const h = document.documentElement;
+  const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+  bar.style.width = (p * 100) + '%';
+  top.classList.toggle('show', h.scrollTop > 600);
+}
+addEventListener('scroll', onScroll, { passive: true });
+top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+onScroll();
+
+/* ---------- 7. Sections fade in, numbers count up ---------- */
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in');
+    en.target.querySelectorAll('.count').forEach(countUp);
+    revealObs.unobserve(en.target);
+  });
+}, { threshold: .12 });
+document.querySelectorAll('.reveal').forEach((el) => still ? el.classList.add('in') : revealObs.observe(el));
+function countUp(el) {
+  if (still) return;
+  const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), t0 = performance.now();
+  (function step(t) {
+    const k = Math.min(1, (t - t0) / 1200), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = (to * e).toFixed(dec);
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+/* ---------- 8. Order for cards appearing one by one ---------- */
+document.querySelectorAll('.grid4, .work').forEach((g) => [...g.children].forEach((c, k) => c.style.setProperty('--i', k)));
+
+/* ---------- 9. Project details pop-up ---------- */
+const PROJECTS = [
+  { kicker: 'Web development, UI/UX', title: '[Project name]', text: '[Explain the project: the problem, your role, the tools you used, and the result. Add a link to Figma or GitHub.]' },
+  { kicker: 'Data analysis, BI', title: '[Dashboard name]', text: '[Explain the dataset, the question you answered, the tools you used, and the main finding.]' },
+  { kicker: 'Internship, PT Tata Cipta Teknologi', title: 'Smart city governance study', text: 'Prepared documents on smart city governance, institutional relations, and recommendations, January to July 2026.' }
+];
+const modal = $('#modal');
+let lastFocus;
+function openP(i) {
+  const p = PROJECTS[i];
+  $('#m-kicker').textContent = p.kicker; $('#m-title').textContent = p.title; $('#m-text').textContent = p.text;
+  lastFocus = document.activeElement;
+  modal.classList.add('open'); $('#m-close').focus();
+}
+function closeP() { modal.classList.remove('open'); if (lastFocus) lastFocus.focus(); }
+document.querySelectorAll('.work article').forEach((a) => {
+  a.addEventListener('click', (e) => { if (!e.target.closest('a')) openP(+a.dataset.p); });
+  a.addEventListener('keydown', (e) => { if (e.key === 'Enter') openP(+a.dataset.p); });
+});
+$('#m-close').addEventListener('click', closeP);
+modal.addEventListener('click', (e) => { if (e.target === modal) closeP(); });
+modal.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeP(); });
+}
+</script>
+</body>
+</html>
